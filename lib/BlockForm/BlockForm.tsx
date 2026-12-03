@@ -39,7 +39,7 @@ export default function BlockForm() {
         <div className={classes.txt}>
           <h2>BOOTCAMP N3 MIXTE - Bobo et Chloé David</h2>
           <div className={classes.desc}>
-            <p>Bootcamp niveau N3 mixte, coaché par Bonnie Tagueule (PRD) et Chloé David (Nothing Toulouse), toutes deux Team France.</p>
+            <p>Bootcamp niveau <span className="highl">N3 mixte</span>, coaché par <span className="highl">Bonnie Tagueule (PRD)</span> et <span className="highl">Chloé David (Nothing Toulouse)</span>, toutes deux <span className="highl">Team France</span>.</p>
             <p>Réservé joueur·ses niveau N3 ou équivalent.</p>
             <p>1 jour et demi d&apos;entraînement intensif (samedi 13h-17h + dimanche journée).</p>
           </div>

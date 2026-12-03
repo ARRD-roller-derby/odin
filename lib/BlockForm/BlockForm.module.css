@@ -22,9 +22,15 @@
   margin: 5px;
 }
 
+.desc p + p {
+  margin-top: 1em;
+}
+
 .widget {
   margin: 16px;
   display: block;
+  width: min(350px, calc(100% - 32px));
+  justify-self: center;
 }
 
 .buttons a {
