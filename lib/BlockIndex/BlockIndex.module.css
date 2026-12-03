@@ -3,6 +3,10 @@
   display: flex;
 }
 
+.block[data-compact="true"] {
+  width: min(390px, 90%);
+}
+
 .block[data-position="left"] {
   justify-self: start;
   align-self: flex-start;

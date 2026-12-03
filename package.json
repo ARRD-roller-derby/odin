@@ -1,6 +1,7 @@
 {
   "name": "nextjs",
   "version": "1.0.54",
+  "packageManager": "pnpm@12.26.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -10,11 +11,6 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "edit:coverage": "npm test -- --env=jsdom --coverage"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "unrs-resolver"
-    ]
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.400.0",

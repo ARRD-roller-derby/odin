@@ -1,21 +1,30 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import BlockIndex from "../BlockIndex/BlockIndex";
 import classes from "./BlockForm.module.css";
 
 export default function BlockForm() {
+  const widgetRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [scale, setScale] = useState(1);
+  const [height, setHeight] = useState(800);
+
+  useEffect(() => {
+    const widget = widgetRef.current;
+    if (!widget) return;
+    const observer = new ResizeObserver(([entry]) => {
+      setScale(Math.min(1, entry.contentRect.width / 350));
+    });
+    observer.observe(widget);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
       const data = event.data as { height?: number };
-      if (!data?.height) {
+      if (event.origin !== "https://www.helloasso.com" || event.source !== iframeRef.current?.contentWindow || typeof data?.height !== "number" || !Number.isFinite(data.height) || data.height <= 0) {
         return;
       }
-
-      const haWidgetElement = document.getElementById("haWidgetVignette");
-      if (haWidgetElement instanceof HTMLIFrameElement) {
-        // Ajouter du padding pour s'assurer que tout est visible
-        const paddedHeight = data.height;
-        haWidgetElement.style.height = `${paddedHeight}px`;
-      }
+      setHeight(data.height);
     };
 
     window.addEventListener("message", handleMessage);
@@ -25,9 +34,9 @@ export default function BlockForm() {
   }, []);
 
   return (
-    <BlockIndex position="left">
+    <BlockIndex position="left" compact>
       <div className={classes.container}>
-        <div className={classes.txt}>
+        {/*<div className={classes.txt}>
           <h2>Rentrée 2026 : Essais Roller Derby</h2>
           <div className={classes.desc}>
             <p>
@@ -49,16 +58,16 @@ export default function BlockForm() {
               pourrez poser toutes vos questions.
             </p>
           </div>
-        </div>
-        <div className="containerImg">
-          <div className="img">
+        </div>*/}
+        <div ref={widgetRef} className={`containerImg ${classes.widget}`} style={{ height: height * scale }}>
             <iframe
+              ref={iframeRef}
               id="haWidgetVignette"
               className={classes.iframe}
-              src="https://www.helloasso.com/associations/association-rouen-roller-derby-arrd/evenements/essai-roller-derby-2026-2027/widget-vignette"
-              title="Widget HelloAsso"
-            ></iframe>
-          </div>
+              title="Inscription au bootcamp sur HelloAsso"
+              src="https://www.helloasso.com/associations/association-rouen-roller-derby-arrd/evenements/bootcamp-n3-mixte-bobo-et-chloe-david/widget-vignette"
+              style={{ height, transform: `scale(${scale})` }}
+            />
         </div>
       </div>
     </BlockIndex>
