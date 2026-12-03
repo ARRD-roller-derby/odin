@@ -34,31 +34,16 @@ export default function BlockForm() {
   }, []);
 
   return (
-    <BlockIndex position="left" compact>
+    <BlockIndex position="left">
       <div className={classes.container}>
-        {/*<div className={classes.txt}>
-          <h2>Rentrée 2026 : Essais Roller Derby</h2>
+        <div className={classes.txt}>
+          <h2>BOOTCAMP N3 MIXTE - Bobo et Chloé David</h2>
           <div className={classes.desc}>
-            <p>
-              Venez découvrir notre merveilleuse discipline qu&apos;est le roller
-              derby ! (gratuit)
-            </p>
-            <p>
-              <span className="highl">Tous les dimanches de septembre de 17h00 à 19h30.</span>
-            </p>
-            <p>Au programme :</p>
-            <p>- Un échauffement commun tous niveaux confondus</p>
-            <p>- Patinage et réalisation d&apos;exercices simples</p>
-            <p>
-              - Un mini-point d&apos;apprentissage des règles du roller derby avec
-              mise en situation (sans patins)
-            </p>
-            <p>
-              - En fin de session un petit moment d&apos;échange pendant lequel vous
-              pourrez poser toutes vos questions.
-            </p>
+            <p>Bootcamp niveau N3 mixte, coaché par Bonnie Tagueule (PRD) et Chloé David (Nothing Toulouse), toutes deux Team France.</p>
+            <p>Réservé joueur·ses niveau N3 ou équivalent.</p>
+            <p>1 jour et demi d&apos;entraînement intensif (samedi 13h-17h + dimanche journée).</p>
           </div>
-        </div>*/}
+        </div>
         <div ref={widgetRef} className={`containerImg ${classes.widget}`} style={{ height: height * scale }}>
             <iframe
               ref={iframeRef}
@@ -69,6 +54,13 @@ export default function BlockForm() {
               style={{ height, transform: `scale(${scale})` }}
             />
         </div>
+        <iframe
+          id="haWidgetButton"
+          className={classes.mobileButton}
+          scrolling="no"
+          title="Inscription au bootcamp sur HelloAsso"
+          src="https://www.helloasso.com/associations/association-rouen-roller-derby-arrd/evenements/bootcamp-n3-mixte-bobo-et-chloe-david/widget-bouton"
+        />
       </div>
     </BlockIndex>
   );
